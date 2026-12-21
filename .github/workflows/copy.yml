@@ -1,0 +1,30 @@
+name: Copy the list
+
+on:
+  schedule:
+    # Every four hours, at 17 minutes past.
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copy
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the two files from their publisher
+        run: ./mirror.sh
+      - name: Keep them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SDN.CSV SDN_COMMENTS.CSV READ.json
+          git commit -m "Read from the publisher, $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push
