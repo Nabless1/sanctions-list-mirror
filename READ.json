@@ -1,5 +1,5 @@
 {
-  "readAt": 1798208261,
+  "readAt": 1798229193,
   "from": "sanctionslistservice.ofac.treas.gov",
   "files": {
     "SDN.CSV": { "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8", "bytes": 5873521 },
